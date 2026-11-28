@@ -59,7 +59,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "sonnet",
+  "model": "opus",
   "statusLine": {
     "type": "command",
     "command": "bash /home/xiaomin/.claude/statusline-command.sh"
@@ -73,7 +73,6 @@
   },
   "feedbackDrafts": "notify",
   "effortLevel": "medium",
-  "advisorModel": "opus",
   "awaySummaryEnabled": false,
   "voice": {
     "enabled": true,
@@ -82,7 +81,7 @@
   "prefersReducedMotion": false,
   "timeFormat": "auto",
   "skipDangerousModePermissionPrompt": true,
-  "theme": "dark",
+  "theme": "auto",
   "editorMode": "normal",
   "autoCompactEnabled": false,
   "idleCompaction": true,
