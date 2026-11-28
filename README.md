@@ -17,24 +17,6 @@ cd ~/dotfiles
 Do not run `bootstrap.sh` as root.
 
 ```sh
-./bootstrap.sh --check          # report drift, change nothing; exits 1 on drift
-./bootstrap.sh --sync-pkglists  # regenerate pkglist-{repo,aur}.txt from installed packages
+./bootstrap.sh --check
+./bootstrap.sh --sync-pkglists
 ```
-
-## Layout
-
-Each top-level directory is a stow package mirroring `$HOME`
-(`hypr/.config/hypr/` → `~/.config/hypr/`). To add one:
-
-```sh
-mkdir -p newapp/.config
-mv ~/.config/newapp newapp/.config/
-stow -t ~ newapp
-```
-
-## Gotchas
-
-- Hyprland comes from AUR `-git` packages, which break when a dependency's ABI
-  changes. Rebuild with `yay -S --rebuildtree hyprland-git`.
-- Don't use `yay --sudoloop`. It runs `sudo -v`, which fails in non-TTY
-  sessions even with `NOPASSWD`.
