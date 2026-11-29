@@ -26,9 +26,9 @@ toggle)
     ;;
 status)
     if active; then
-        printf '{"text":"\\udb80\\udd76","class":"activated","tooltip":"Screen stays on, lid close ignored"}\n'
+        printf '{"text":"\\udb80\\udd76","class":"activated","tooltip":"Screen stays on"}\n'
     else
-        printf '{"text":"\\udb81\\udeca","class":"deactivated","tooltip":"Screen will sleep, lid close suspends"}\n'
+        printf '{"text":"\\udb81\\udeca","class":"deactivated","tooltip":"Screen will sleep"}\n'
     fi
     ;;
 esac
