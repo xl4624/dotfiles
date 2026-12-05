@@ -19,14 +19,21 @@ merge.sh
 xiaomin/
 
 # AI prompts
-.cursor
-.claude
-.gemini
-.codex
+.cursor/*
+!.cursor/rules/
+.claude/*
+!.claude/settings.json
+!.claude/skills/
+!.claude/agents/
+!.claude/commands/
+.gemini/*
+!.gemini/settings.json
+.codex/*
+!.codex/config.toml
 
-CLAUDE.md
-AGENTS.md
-GEMINI.md
+# Personal agent instructions; the shared CLAUDE.md / AGENTS.md are tracked.
+CLAUDE.local.md
+AGENTS.override.md
 DESIGN.md
 
 .envrc
