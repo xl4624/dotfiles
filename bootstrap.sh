@@ -176,6 +176,12 @@ else
     ok "yay present"
 fi
 
+# rustup ships no compiler until a toolchain is chosen, and some AUR packages
+# need one to build.
+if command -v rustup >/dev/null && ! rustup default &>/dev/null; then
+    act "install the stable Rust toolchain" rustup default stable
+fi
+
 if command -v yay >/dev/null; then
     missing_aur=()
     while IFS= read -r pkg; do
