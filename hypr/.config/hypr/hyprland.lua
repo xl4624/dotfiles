@@ -257,6 +257,7 @@ hl.define_submap("power", "reset", function()
 	hl.bind("L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 	hl.bind("S", hl.dsp.exec_cmd("systemctl suspend"), { locked = true })
 	hl.bind("R", hl.dsp.exec_cmd("systemctl reboot"), { locked = true })
+	hl.bind("W", hl.dsp.exec_cmd("systemctl reboot --boot-loader-entry=auto-windows"), { locked = true })
 	hl.bind("P", hl.dsp.exec_cmd("systemctl poweroff"), { locked = true })
 	hl.bind("E", hl.dsp.exit())
 
@@ -265,7 +266,7 @@ end)
 
 -- On-screen hint for the power submap.
 
-local POWER_HINT = "  [L] lock    [S] suspend    [R] reboot    [P] poweroff    [E] exit Hyprland"
+local POWER_HINT = "  [L] lock    [S] suspend    [R] reboot    [W] reboot to Windows    [P] poweroff    [E] exit Hyprland"
 
 local power_hint = nil
 
@@ -398,6 +399,16 @@ hl.window_rule({
 	match = { title = "^(menu window)$", class = "^(zoom)$" },
 
 	stay_focused = true,
+})
+
+-- Titles set by xdg-desktop-portal-termfilechooser's wrapper script.
+hl.window_rule({
+	name = "termfilechooser-float",
+	match = { title = "^(Select File:|Save File:|Select Directory:)$" },
+
+	float = true,
+	center = true,
+	size = "(monitor_w*0.6) (monitor_h*0.7)",
 })
 
 hl.window_rule({
