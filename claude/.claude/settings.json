@@ -5,7 +5,8 @@
   },
   "attribution": {
     "commit": "",
-    "pr": ""
+    "pr": "",
+    "sessionUrl": false
   },
   "permissions": {
     "allow": [
@@ -60,6 +61,7 @@
     "defaultMode": "auto"
   },
   "model": "opus",
+  "enableWorkflows": true,
   "statusLine": {
     "type": "command",
     "command": "bash /home/xiaomin/.claude/statusline-command.sh"
@@ -68,11 +70,32 @@
     "clangd-lsp@claude-plugins-official": true,
     "commit-commands@claude-plugins-official": true,
     "frontend-design@anthropic-plugin-directory": true,
-    "superpowers@anthropic-plugin-directory": true,
-    "code-simplifier@anthropic-plugin-directory": false
+    "code-simplifier@anthropic-plugin-directory": false,
+    "pyright-lsp@claude-plugins-official": true,
+    "ocaml-lsp@claude-code-lsps": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-code-lsps": {
+      "source": {
+        "source": "github",
+        "repo": "Piebald-AI/claude-code-lsps"
+      }
+    }
   },
   "feedbackDrafts": "notify",
   "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": "auto"
+    }
+  },
   "awaySummaryEnabled": false,
   "voice": {
     "enabled": true,
@@ -81,11 +104,14 @@
   "prefersReducedMotion": false,
   "timeFormat": "auto",
   "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
   "theme": "auto",
   "editorMode": "normal",
-  "autoCompactEnabled": false,
+  "autoCompactEnabled": true,
   "idleCompaction": true,
   "switchModelsOnFlag": true,
+  "autoContinueAtUsageLimit": true,
+  "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
   "autoMode": {
     "environment": [
