@@ -21,6 +21,7 @@
 - Before deleting interpreters, environments, or caches, check with `pgrep` that nothing is using them.
 - Ask before changing anything under `/etc`, the bootloader, initramfs, or the kernel. User-level changes don't need confirmation.
 - You have passwordless sudo and can run sudo commands normally (use `sudo -n` so a missing credential fails instead of hanging). Be careful: double-check every sudo command, including its target and flags, before running it.
+- For wall-clock or multi-minute delayed actions (especially resuming external tmux/CLI sessions), use an OS-level timer (`systemd-run --user --on-calendar="..."` or `at`) instead of relying solely on the in-session `schedule` tool, which can miss or stall across long waits and intervening turns. When sending to a live Claude Code tmux pane, check `~/.claude/sessions/<pid>.json` and `tmux capture-pane` to dismiss any open dialog (`Escape`) first, or fall back to `claude --resume=<sessionId>` if it exited.
 
 ## Communication
 
