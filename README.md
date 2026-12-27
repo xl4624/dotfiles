@@ -16,6 +16,11 @@ cd ~/dotfiles
 
 Do not run `bootstrap.sh` as root.
 
+Package lists are per machine, named by hostname (`pkglist-repo.<host>.txt`,
+`pkglist-aur.<host>.txt`). On a new machine, copy an existing pair to the new
+hostname before bootstrapping, or run `--sync-pkglists` to record what is
+already installed.
+
 ```sh
 ./bootstrap.sh --check
 ./bootstrap.sh --sync-pkglists
