@@ -457,3 +457,11 @@ hl.window_rule({
 	no_blur = true,
 	no_focus = true,
 })
+
+-- Untracked overrides for this machine; loaded last so they can replace binds above.
+local localConfig = os.getenv("HOME") .. "/.config/hypr/local.lua"
+local localFile = io.open(localConfig)
+if localFile then
+	localFile:close()
+	dofile(localConfig)
+end
