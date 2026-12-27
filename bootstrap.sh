@@ -260,10 +260,14 @@ mapfile -t packages < <(
 )
 
 for pkg in "${packages[@]}"; do
-    # systemd ignores drop-in directories (foo.service.d/) that are symlinks, so the
-    # systemd package is linked file by file instead of folding directories.
+    # These packages are linked file by file instead of folding directories.
+    # systemd ignores drop-in directories (foo.service.d/) that are symlinks. The
+    # others keep credentials and history beside their config, which a folded
+    # directory would write into this repo.
     stow_flags=(--target="$HOME" --dir="$DOTFILES")
-    [[ $pkg == systemd ]] && stow_flags+=(--no-folding)
+    case $pkg in
+        systemd|claude|gemini|ssh) stow_flags+=(--no-folding) ;;
+    esac
 
     # --no --verbose simulates and prints what it *would* do; any conflict shows
     # up on stderr, so a clean simulation means the package is safe to stow.
