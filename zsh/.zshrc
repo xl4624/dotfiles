@@ -190,7 +190,7 @@ eval "$(register-python-argcomplete pipx)"
 eval "$(fnm env --use-on-cd --shell zsh)"
 
 # conda
-. "$HOME/anaconda3/etc/profile.d/conda.sh"
+[ -f "$HOME/anaconda3/etc/profile.d/conda.sh" ] && . "$HOME/anaconda3/etc/profile.d/conda.sh"
 
 # ghcup
 [ -f "/home/xiaomin/.ghcup/env" ] && . "/home/xiaomin/.ghcup/env"
