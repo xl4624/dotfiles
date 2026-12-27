@@ -195,7 +195,10 @@ if command -v yay >/dev/null; then
         warn "${#missing_aur[@]} AUR packages missing: ${missing_aur[*]}"
         # Never pass --sudoloop: it runs `sudo -v`, which re-authenticates
         # unconditionally and fails in non-TTY sessions even under NOPASSWD.
-        (( CHECK )) || yay -S --needed --noconfirm "${missing_aur[@]}"
+        # yay exits non-zero if any one package fails to build; that must not stop
+        # the remaining sections from running.
+        (( CHECK )) || yay -S --needed --noconfirm "${missing_aur[@]}" \
+            || err "some AUR packages failed to install"
     fi
 fi
 
