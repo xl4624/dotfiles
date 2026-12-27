@@ -21,20 +21,31 @@ local menu = "rofi -show drun"
 ---- AUTOSTART ----
 -------------------
 
+-- This config is shared with a desktop, which has no battery, panel or touchpad.
+local battery = io.open("/sys/class/power_supply/BAT0/capacity")
+local isLaptop = battery ~= nil
+if battery then
+	battery:close()
+end
+
 -- Commands run via /bin/sh -c, so `&`, `||` and $HOME behave as before.
 hl.on("hyprland.start", function()
 	hl.exec_cmd("systemctl --user start plasma-polkit-agent")
-	hl.exec_cmd("brightnessctl set 50%")
-	hl.exec_cmd("xremap $HOME/.config/xremap/config.yml >$HOME/.local/state/xremap.log 2>&1 & libinput-gestures-setup start")
-	hl.exec_cmd("pidof -x battery_check.sh || $HOME/.config/hypr/battery_check.sh")
-	hl.exec_cmd("wpctl set-default 51") -- set ThinkPad mic as default input
+	hl.exec_cmd("xremap $HOME/.config/xremap/config.yml >$HOME/.local/state/xremap.log 2>&1")
 	hl.exec_cmd("waybar & dunst")
 	hl.exec_cmd("nm-applet &")
 	hl.exec_cmd("hypridle")
 	hl.exec_cmd("hyprpaper")
-	hl.exec_cmd("$HOME/.config/hypr/power-profile-notify.py")
 	hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 	hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+
+	if isLaptop then
+		hl.exec_cmd("brightnessctl set 50%")
+		hl.exec_cmd("libinput-gestures-setup start")
+		hl.exec_cmd("pidof -x battery_check.sh || $HOME/.config/hypr/battery_check.sh")
+		hl.exec_cmd("wpctl set-default 51") -- set ThinkPad mic as default input
+		hl.exec_cmd("$HOME/.config/hypr/power-profile-notify.py")
+	end
 end)
 
 -------------------------------
