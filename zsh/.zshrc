@@ -100,9 +100,13 @@ alias deluser=userdel
 alias dune="nocorrect dune"
 alias git="nocorrect git"
 alias jupyter="nocorrect jupyter"
-alias ll="eza -al --icons=auto"
-alias ls="eza --icons=auto"
-alias lt="eza -a --tree --level=1 --icons=auto"
+# With no path and stdin not a terminal, eza reads file names from stdin: it hangs on an
+# open pipe or socket and lists nothing on /dev/null (agent and script shells). Use eza
+# only when stdin is a terminal.
+unalias ls ll lt 2>/dev/null
+function ls { if [[ -t 0 ]]; then eza --icons=auto "$@"; else command ls "$@"; fi }
+function ll { if [[ -t 0 ]]; then eza -al --icons=auto "$@"; else command ls -al "$@"; fi }
+function lt { if [[ -t 0 ]]; then eza -a --tree --level=1 --icons=auto "$@"; else command ls -a "$@"; fi }
 alias make="nocorrect make"
 alias neofetch=fastfetch
 alias vim=nvim
