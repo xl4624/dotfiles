@@ -25,10 +25,12 @@ blueman
 bluez-obex
 bluez-utils
 boost
+bpftrace
 brightnessctl
 btrfs-progs
 cantarell-fonts
 ccache
+chatgpt-bin
 chrpath
 clang
 clang20
@@ -42,6 +44,7 @@ cython
 dhcpcd
 dialog
 direnv
+dnsmasq
 doctest
 dosfstools
 dotnet-runtime
@@ -69,9 +72,11 @@ fuse2
 fwupd
 fzf
 gamemode
+gamescope
 gdb
 geckodriver
 ggml-vulkan
+ghidra
 ghostty
 ghostty-shell-integration
 git
@@ -95,10 +100,12 @@ gst-plugins-ugly
 gvim
 hivex
 htop
+hyperfine
 hypridle
 hyprpicker
 hyprsunset
 imagemagick
+imv
 inkscape
 innoextract
 inotify-tools
@@ -151,6 +158,7 @@ opam
 openai-codex
 openbsd-netcat
 opencode
+openconnect
 openmpi
 openssl-3
 os-prober
@@ -169,7 +177,7 @@ powertop
 presenterm
 protontricks
 pybind11
-pyenv
+pyright
 python-frozendict
 python-hatch-jupyter-builder
 python-hatchling
@@ -213,12 +221,14 @@ tcpdump
 texlive-basic
 thrift
 thunar
+time
 timeshift
 tk
 tldr
 tlp
 tlp-rdw
 tmux
+torbrowser-launcher
 traceroute
 tree
 tree-sitter-cli
@@ -243,6 +253,7 @@ uv
 valgrind
 vlc
 vlc-plugins-all
+vulkan-swrast
 waybar
 webkit2gtk-4.1
 wget
@@ -267,7 +278,9 @@ xf86-video-amdgpu
 xorg-xhost
 xorg-xrdb
 xsel
+yazi
 yq
+yt-dlp
 yyjson
 zathura
 zathura-pdf-mupdf
